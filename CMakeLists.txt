@@ -40,16 +40,11 @@ FetchContent_MakeAvailable(glad)
 
 
 glad_add_library(
-    glad_gl_core_43
+    glad_gl_core
     STATIC
     REPRODUCIBLE
-    LOADER
-    API gl:core=4.3
+    API gl:core=4.5
 )
-
-find_package(OpenGL REQUIRED)
-
-
 
 add_executable(main
     main.cpp
@@ -65,8 +60,14 @@ target_include_directories(main
 target_link_libraries(main
     PRIVATE
         SDL3::SDL3
-        glad_gl_core_43
-        OpenGL::GL
+        glad_gl_core
+)
+
+target_compile_options(main
+    PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
 )
 
 
